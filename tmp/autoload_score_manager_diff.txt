@@ -1,0 +1,38 @@
+commit d4cb12bcfe63114a5f199df2a95bd42dc274f7ec
+Author: Yross <yross@example.com>
+Date:   Mon Jun 29 15:42:23 2026 -0400
+
+    chore: register ScoreManager as Autoload and add autoload test placeholder
+
+--- a/project.godot
++++ b/project.godot
+@@
+ [rendering]
+ rendering_device/driver.windows="d3d12"
+ 
++[autoload]
++ScoreManager="res://scripts/ScoreManager.gd"
+@@
+ [autoload]
++ScoreManager="res://scripts/ScoreManager.gd"
+--- a/tests/unit/test_autoload_score_manager.gd
++++ b/tests/unit/test_autoload_score_manager.gd
+@@
+-extends Node
+-
+-func _ready():
+-    # Access the global singleton directly
+-    if ScoreManager._score != 0:
+-        push_error("Autoload ScoreManager not initialized correctly: %d" % ScoreManager._score)
+-        quit(1)
+-    print("AUTLOAD PASS")
+-    quit()
++extends Node
++
++func _ready():
++    # Access the global singleton directly (autoload)
++    if ScoreManager._score != 0:
++        push_error("Autoload ScoreManager not initialized correctly: %d" % ScoreManager._score)
++        quit(1)
++    print("AUTLOAD PASS")
++    quit()

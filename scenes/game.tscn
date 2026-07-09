@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://bmjma78l1uevq"]
+
+[ext_resource type="Texture2D" uid="uid://ddxoy11ss6l5r" path="res://assets/textures/star_background.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cvhty6unj6v6s" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cgmjml6n8fiic" path="res://scenes/asteroid.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://cwtm13ws3ca17" path="res://scenes/collection_area.tscn" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://byaxgvy8gi3tt" path="res://assets/planets/planet00.png" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://h3a74ny00mwi" path="res://assets/planets/planet04.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://cpgd7uq6egb1v" path="res://assets/planets/planet02.png" id="7_gee14"]
+[ext_resource type="Texture2D" uid="uid://di0oy04lrhp3h" path="res://assets/planets/planet09.png" id="8_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://cwaskfxfwg6oi" path="res://scenes/hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" uid="uid://tgmei4ydowxj" path="res://scenes/music.tscn" id="10_vtaks"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4li4y"]
+font_size = 30
+font_color = Color(0.504, 0.84, 0, 1)
+
+[node name="Game" type="Node2D" unique_id=1084988609]
+
+[node name="Background" type="Node2D" parent="." unique_id=1535749619]
+
+[node name="Stars" type="Sprite2D" parent="Background" unique_id=737221730]
+texture_repeat = 2
+position = Vector2(640, 360)
+texture = ExtResource("1_uwrxv")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 10000)
+metadata/_edit_lock_ = true
+
+[node name="Planet00" type="Sprite2D" parent="Background" unique_id=1890464732]
+modulate = Color(1, 1, 1, 0.2901961)
+position = Vector2(-617, -562)
+texture = ExtResource("5_iywne")
+metadata/_edit_lock_ = true
+
+[node name="Planet04" type="Sprite2D" parent="Background" unique_id=1665163429]
+modulate = Color(1, 1, 1, 0.21568628)
+position = Vector2(-112.00006, -930.0001)
+scale = Vector2(0.1578125, 0.1578125)
+texture = ExtResource("6_p57ef")
+metadata/_edit_lock_ = true
+
+[node name="Planet02" type="Sprite2D" parent="Background" unique_id=1780155312]
+modulate = Color(1, 1, 1, 0.12941177)
+position = Vector2(912, 1008)
+scale = Vector2(0.38671875, 0.38671875)
+texture = ExtResource("7_gee14")
+metadata/_edit_lock_ = true
+
+[node name="Planet09" type="Sprite2D" parent="Background" unique_id=2012524863]
+modulate = Color(1, 1, 1, 0.10980392)
+position = Vector2(-852, 1029)
+scale = Vector2(0.24296875, 0.24296875)
+texture = ExtResource("8_0tnpc")
+metadata/_edit_lock_ = true
+
+[node name="InstructionsText" type="Label" parent="Background" unique_id=1093964820]
+offset_left = -274.0
+offset_top = -295.0
+offset_right = 280.0
+offset_bottom = -129.0
+text = "Push the asteorids into the green area
+Collect them all!"
+label_settings = SubResource("LabelSettings_4li4y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=1707493757]
+
+[node name="MapBounds" type="StaticBody2D" parent="Gameplay" unique_id=1538510718]
+
+[node name="Polygon2D" type="Polygon2D" parent="Gameplay/MapBounds" unique_id=1269601386]
+modulate = Color(0, 0, 0, 0.3529412)
+polygon = PackedVector2Array(22, -1388, 450, -1276, 739, -1132, 1083, -915, 1373, -654, 1506, -387, 1528, -148, 1562, 303, 1495, 731, 1195, 1125, 855, 1292, 199, 1448, -112, 1392, -774, 1220, -1268, 786, -1368, 291, -1396, -320, -1246, -759, -1035.2887, -1039.839, -762, -1271, -218, -1388, 22, -1388, 149, -3364, -288, -3448, -1235, -3371, -2340, -3078, -3207, -2493, -3705, -1301, -3597, 757, -2979, 2404, -2188, 3195, -795, 3402, 251, 3402, 1101, 3188, 1792, 3029, 2501, 2705, 3266, 2124, 3541, 1457, 3706, 668, 3730, -365, 3486, -1338, 2929, -2304, 2000, -2952, 1217, -3264, 149, -3364)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Gameplay/MapBounds" unique_id=1266951421]
+polygon = PackedVector2Array(22, -1388, 450, -1276, 739, -1132, 1083, -915, 1373, -654, 1506, -387, 1528, -148, 1562, 303, 1495, 731, 1195, 1125, 855, 1292, 199, 1448, -112, 1392, -774, 1220, -1268, 786, -1368, 291, -1396, -320, -1246, -759, -1035.2887, -1039.839, -762, -1271, -218, -1388, 21, -1388, 19, -1565, -501, -1515, -846, -1382, -1029, -1215, -1385, -815, -1502, -281, -1541, 247, -1441, 820, -901, 1315, -201, 1576, 227, 1626, 878, 1420, 1295, 1253, 1534, 1009, 1701, 603, 1751, 147, 1740, -248, 1706, -565, 1406, -909, 1078, -1243, 622, -1465, 311, -1538, 22, -1566)
+
+[node name="CollectionArea" parent="Gameplay" unique_id=1023335473 instance=ExtResource("4_lbhrr")]
+
+[node name="Asteroids" type="Node2D" parent="Gameplay" unique_id=1610195734]
+z_index = 50
+
+[node name="Asteroid" parent="Gameplay/Asteroids" unique_id=2130360537 instance=ExtResource("3_lnu2h")]
+position = Vector2(652, 374)
+
+[node name="Asteroid2" parent="Gameplay/Asteroids" unique_id=185043428 instance=ExtResource("3_lnu2h")]
+position = Vector2(1100, 299)
+
+[node name="Asteroid3" parent="Gameplay/Asteroids" unique_id=2118958533 instance=ExtResource("3_lnu2h")]
+position = Vector2(334, 570)
+
+[node name="Asteroid4" parent="Gameplay/Asteroids" unique_id=2142387298 instance=ExtResource("3_lnu2h")]
+position = Vector2(-276, 499)
+
+[node name="Asteroid5" parent="Gameplay/Asteroids" unique_id=606692827 instance=ExtResource("3_lnu2h")]
+position = Vector2(-531, 248)
+
+[node name="Asteroid6" parent="Gameplay/Asteroids" unique_id=142485362 instance=ExtResource("3_lnu2h")]
+position = Vector2(-422, -291)
+
+[node name="Asteroid7" parent="Gameplay/Asteroids" unique_id=1339108808 instance=ExtResource("3_lnu2h")]
+position = Vector2(1027, -270)
+
+[node name="Asteroid8" parent="Gameplay/Asteroids" unique_id=423885375 instance=ExtResource("3_lnu2h")]
+position = Vector2(388, -291)
+
+[node name="Asteroid9" parent="Gameplay/Asteroids" unique_id=2002636634 instance=ExtResource("3_lnu2h")]
+position = Vector2(614, -166)
+
+[node name="Asteroid10" parent="Gameplay/Asteroids" unique_id=251205359 instance=ExtResource("3_lnu2h")]
+position = Vector2(925, 89)
+
+[node name="Asteroid11" parent="Gameplay/Asteroids" unique_id=1052352314 instance=ExtResource("3_lnu2h")]
+position = Vector2(715, -741)
+
+[node name="Asteroid12" parent="Gameplay/Asteroids" unique_id=969746099 instance=ExtResource("3_lnu2h")]
+position = Vector2(26, -871)
+
+[node name="Asteroid13" parent="Gameplay/Asteroids" unique_id=1378159659 instance=ExtResource("3_lnu2h")]
+position = Vector2(-35, -597)
+
+[node name="Asteroid14" parent="Gameplay/Asteroids" unique_id=1900794259 instance=ExtResource("3_lnu2h")]
+position = Vector2(-601, -863)
+
+[node name="Asteroid15" parent="Gameplay/Asteroids" unique_id=488485768 instance=ExtResource("3_lnu2h")]
+position = Vector2(-327, -1160)
+
+[node name="Asteroid16" parent="Gameplay/Asteroids" unique_id=1138187801 instance=ExtResource("3_lnu2h")]
+position = Vector2(-999, -620)
+
+[node name="Asteroid17" parent="Gameplay/Asteroids" unique_id=227908023 instance=ExtResource("3_lnu2h")]
+position = Vector2(-1190, -219)
+
+[node name="Asteroid18" parent="Gameplay/Asteroids" unique_id=26529633 instance=ExtResource("3_lnu2h")]
+position = Vector2(-773, -129)
+
+[node name="Asteroid19" parent="Gameplay/Asteroids" unique_id=812688391 instance=ExtResource("3_lnu2h")]
+position = Vector2(-1115, 366)
+
+[node name="Asteroid20" parent="Gameplay/Asteroids" unique_id=1134772552 instance=ExtResource("3_lnu2h")]
+position = Vector2(-672, 552)
+
+[node name="Asteroid21" parent="Gameplay/Asteroids" unique_id=874363477 instance=ExtResource("3_lnu2h")]
+position = Vector2(-780, 967)
+
+[node name="Asteroid22" parent="Gameplay/Asteroids" unique_id=287716988 instance=ExtResource("3_lnu2h")]
+position = Vector2(-297, 821)
+
+[node name="Asteroid23" parent="Gameplay/Asteroids" unique_id=1770312029 instance=ExtResource("3_lnu2h")]
+position = Vector2(-85, 1168)
+
+[node name="Asteroid24" parent="Gameplay/Asteroids" unique_id=70291423 instance=ExtResource("3_lnu2h")]
+position = Vector2(405, 1008)
+
+[node name="Asteroid25" parent="Gameplay/Asteroids" unique_id=1626957698 instance=ExtResource("3_lnu2h")]
+position = Vector2(1011, 614)
+
+[node name="Player" parent="Gameplay" unique_id=828706839 instance=ExtResource("2_yqjtg")]
+z_index = 100
+position = Vector2(363, 164)
+
+[node name="HUD" parent="." unique_id=1676642161 instance=ExtResource("9_hud")]
+
+[node name="Music" parent="." unique_id=1151721010 instance=ExtResource("10_vtaks")]

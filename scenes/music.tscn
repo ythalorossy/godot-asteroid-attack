@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://tgmei4ydowxj"]
+
+[ext_resource type="AudioStream" uid="uid://bw7ehnhe2lyfc" path="res://assets/audio/sfx-deep-space-travel-background.mp3" id="1_05ggv"]
+[ext_resource type="Script" uid="uid://ddj14q4671l0b" path="res://scripts/controls/music_controller.gd" id="1_ibx2e"]
+
+[node name="Music" type="Node2D" unique_id=1151721010]
+script = ExtResource("1_ibx2e")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=814074893]
+stream = ExtResource("1_05ggv")
+autoplay = true

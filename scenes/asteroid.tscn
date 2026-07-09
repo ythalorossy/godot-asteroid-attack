@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cgmjml6n8fiic"]
+
+[ext_resource type="Script" uid="uid://cormhay8haxwh" path="res://scripts/asteroid.gd" id="1_6mo6b"]
+[ext_resource type="Texture2D" uid="uid://nsmm0tpj7p2c" path="res://assets/textures/asteroid_grey.png" id="1_akfqu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2els"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4li4y"]
+radius = 45.0
+
+[node name="Asteroid" type="RigidBody2D" unique_id=2130360537 groups=["asteroids"]]
+physics_material_override = SubResource("PhysicsMaterial_g2els")
+gravity_scale = 0.0
+script = ExtResource("1_6mo6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=622701300]
+texture = ExtResource("1_akfqu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=309676454]
+z_index = 50
+shape = SubResource("CircleShape2D_4li4y")

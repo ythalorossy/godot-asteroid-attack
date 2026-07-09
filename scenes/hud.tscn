@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cwaskfxfwg6oi"]
+
+[ext_resource type="Script" uid="uid://nq8ut01keyp2" path="res://scripts/controls/hud_controller.gd" id="1_qpvh6"]
+[ext_resource type="FontFile" uid="uid://c53f4orp1crho" path="res://assets/fonts/Xolonium-Regular.ttf" id="2_oo0fn"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1676642161]
+script = ExtResource("1_qpvh6")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1500685278]
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 91.0
+offset_bottom = 38.0
+tooltip_text = "The number of asteroids collected"
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("2_oo0fn")
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="MusicCheck" type="CheckButton" parent="." unique_id=140321208]
+modulate = Color(0.3208333, 0.77, 0, 1)
+offset_left = 1234.0
+offset_top = 10.0
+offset_right = 1278.0
+offset_bottom = 34.0
+
+[node name="MusicLabel" type="Label" parent="." unique_id=1427955038]
+offset_left = 1170.0
+offset_top = 10.0
+offset_right = 1216.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("2_oo0fn")
+text = "Music"
+
+[node name="MusicVolumeHSlider" type="HSlider" parent="." unique_id=1693292975]
+offset_left = 1171.0
+offset_top = 34.0
+offset_right = 1271.0
+offset_bottom = 50.0
+step = 10.0
+value = 50.0
+tick_count = 10

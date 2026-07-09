@@ -1,0 +1,17 @@
+commit 52ddf1af657ac0859567111f9210d5d0bfd13b15
+Author: Yross <yross@example.com>
+Date:   Mon Jun 29 17:00:06 2026 -0400
+
+    feat: instance HUD inside Game scene
+
+--- a/scenes/game.tscn
++++ b/scenes/game.tscn
+@@
+ [node name="Game" type="Node2D" unique_id=1084988609]
++
++# Instance the HUD (CanvasLayer) so it is always on‑screen
++[instance]
++scene = "res://scenes/HUD.tscn"
++parent = "."
++name = "HUD"
+*** End of File ***

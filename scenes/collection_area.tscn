@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cwtm13ws3ca17"]
+
+[ext_resource type="Script" uid="uid://mkqiypo0vowc" path="res://scripts/collection_area.gd" id="1_jfbh3"]
+[ext_resource type="AudioStream" uid="uid://daaj8wls8m1hv" path="res://assets/audio/hurt_sound.wav" id="2_2eubv"]
+[ext_resource type="Texture2D" uid="uid://bxs6mur5ogyl8" path="res://assets/textures/circle_particle.png" id="3_cbl4u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4li4y"]
+radius = 130.0
+
+[sub_resource type="Curve" id="Curve_vhsmw"]
+_data = [Vector2(0, 0.79775286), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8yxev"]
+curve = SubResource("Curve_vhsmw")
+
+[sub_resource type="Curve" id="Curve_3ygwp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w6a0w"]
+curve = SubResource("Curve_3ygwp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4li4y"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_w6a0w")
+color = Color(0.49411765, 0.99215686, 0.5921569, 1)
+alpha_curve = SubResource("CurveTexture_8yxev")
+
+[node name="CollectionArea" type="Area2D" unique_id=1023335473]
+script = ExtResource("1_jfbh3")
+collect_sound_effect = ExtResource("2_2eubv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=132841128]
+shape = SubResource("CircleShape2D_4li4y")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="." unique_id=1887264316]
+stream = ExtResource("2_2eubv")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=149991880]
+amount = 4
+texture = ExtResource("3_cbl4u")
+lifetime = 2.0
+preprocess = 2.0
+process_material = SubResource("ParticleProcessMaterial_4li4y")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
